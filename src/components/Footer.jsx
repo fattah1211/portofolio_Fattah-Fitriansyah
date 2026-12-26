@@ -13,7 +13,6 @@ const Footer = () => {
           >
             Fattah Fitriansyah
           </a>
-          . Hak Cipta Dilindungi.
         </span>
       </div>
     </footer>

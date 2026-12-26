@@ -6,6 +6,7 @@ import "aos/dist/aos.css";
 import "./index.css";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
+import TechMarquee from "./components/TechMarquee";
 import About from "./Pages/About";
 import WelcomeScreen from "./Pages/WelcomeScreen";
 import AnimatedBackground from "./components/Background";
@@ -35,6 +36,7 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
           <Navbar />
 
           <Home />
+          <TechMarquee />
           <About />
           <Suspense fallback={<div className="h-20" />}>
             <Portofolio />

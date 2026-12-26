@@ -75,7 +75,7 @@ const AnimatedBackground = () => {
 
 		resize()
 
-		const starCount = width < 768 ? 34 : 64
+		const starCount = width < 768 ? 22 : 42
 		const palette = [
 			"255, 255, 255",
 			"199, 210, 254",
@@ -86,17 +86,17 @@ const AnimatedBackground = () => {
 		const stars = Array.from({ length: starCount }, () => ({
 			x: Math.random() * width,
 			y: Math.random() * height,
-			r: Math.random() * 1.35 + 0.45,
-			vy: -(Math.random() * 0.16 + 0.04),
-			vx: (Math.random() - 0.5) * 0.08,
-			baseAlpha: Math.random() * 0.45 + 0.18,
-			twinkleSpeed: Math.random() * 0.02 + 0.008,
+			r: Math.random() * 1.15 + 0.4,
+			vy: -(Math.random() * 0.12 + 0.03),
+			vx: (Math.random() - 0.5) * 0.05,
+			baseAlpha: Math.random() * 0.3 + 0.12,
+			twinkleSpeed: Math.random() * 0.015 + 0.006,
 			phase: Math.random() * Math.PI * 2,
 			color: palette[Math.floor(Math.random() * palette.length)],
 		}))
 
 		const meteors = []
-		let nextMeteorAt = performance.now() + 2200
+		let nextMeteorAt = performance.now() + 4500
 
 		const spawnMeteor = () => {
 			const startX = Math.random() * width * 0.85 + width * 0.1
@@ -144,9 +144,9 @@ const AnimatedBackground = () => {
 				ctx.fill()
 			}
 
-			if (now >= nextMeteorAt && meteors.length < 2) {
+			if (now >= nextMeteorAt && meteors.length < 1) {
 				spawnMeteor()
-				nextMeteorAt = now + 3200 + Math.random() * 3800
+				nextMeteorAt = now + 6500 + Math.random() * 5000
 			}
 
 			for (let i = meteors.length - 1; i >= 0; i--) {
@@ -165,21 +165,21 @@ const AnimatedBackground = () => {
 				const tailY = m.y - (m.vy / mag) * m.length
 
 				const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY)
-				grad.addColorStop(0, `rgba(224, 231, 255, ${(m.alpha * 0.9).toFixed(3)})`)
-				grad.addColorStop(0.35, `rgba(168, 85, 247, ${(m.alpha * 0.45).toFixed(3)})`)
+				grad.addColorStop(0, `rgba(224, 231, 255, ${(m.alpha * 0.65).toFixed(3)})`)
+				grad.addColorStop(0.35, `rgba(168, 85, 247, ${(m.alpha * 0.3).toFixed(3)})`)
 				grad.addColorStop(1, "rgba(99, 102, 241, 0)")
 
 				ctx.beginPath()
 				ctx.moveTo(m.x, m.y)
 				ctx.lineTo(tailX, tailY)
 				ctx.strokeStyle = grad
-				ctx.lineWidth = 1.6
+				ctx.lineWidth = 1.3
 				ctx.lineCap = "round"
 				ctx.stroke()
 
 				ctx.beginPath()
-				ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2)
-				ctx.fillStyle = `rgba(255, 255, 255, ${(m.alpha * 0.95).toFixed(3)})`
+				ctx.arc(m.x, m.y, 1.4, 0, Math.PI * 2)
+				ctx.fillStyle = `rgba(255, 255, 255, ${(m.alpha * 0.7).toFixed(3)})`
 				ctx.fill()
 			}
 

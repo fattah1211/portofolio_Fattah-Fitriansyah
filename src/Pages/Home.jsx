@@ -1,25 +1,22 @@
-import React, { useState, useEffect, useCallback, memo, lazy, Suspense } from "react"
+import React, { useState, useEffect, useCallback, useRef, memo, lazy, Suspense } from "react"
 import { Helmet } from "react-helmet-async"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
+import { motion, useScroll, useTransform } from "framer-motion"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import Magnetic from "../components/Magnetic"
-import BorderBeam from "../components/BorderBeam"
 
 const HeroLottie = lazy(() => import("../components/HeroLottie"))
 
 const StatusBadge = memo(() => (
-  <div className="inline-block animate-float lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
+  <div className="inline-block lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
     <div className="relative group">
-      <div className="absolute -inset-1 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-full blur opacity-25 group-hover:opacity-50 transition duration-1000"></div>
-      <BorderBeam rounded="rounded-full" duration="4.5s" innerClassName="bg-[#07041c]/90 backdrop-blur-xl">
-        <div className="px-3.5 sm:px-4 py-2 rounded-full">
-          <span className="animate-gradient-text bg-gradient-to-r from-[#818cf8] via-[#c084fc] to-[#38bdf8] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
-            <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-            Siap Berinovasi
-          </span>
-        </div>
-      </BorderBeam>
+      <div className="px-3.5 sm:px-4 py-2 rounded-full bg-white/[0.04] backdrop-blur-xl border border-indigo-400/25 hover:border-purple-400/40 transition-colors duration-300">
+        <span className="bg-gradient-to-r from-[#a5b4fc] to-[#d8b4fe] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
+          <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-indigo-400" />
+          Siap Berinovasi
+        </span>
+      </div>
     </div>
   </div>
 ));
@@ -41,12 +38,6 @@ const MainTitle = memo(() => (
         </span>
       </span>
     </h1>
-  </div>
-));
-
-const TechStack = memo(({ tech }) => (
-  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-xs sm:text-sm text-gray-300 hover:bg-white/10 hover:border-purple-400/40 transition-colors">
-    {tech}
   </div>
 ));
 
@@ -87,7 +78,6 @@ const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
 const WORDS = ["Teknik Informatika", "Penggemar Teknologi"];
-const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
 const SOCIAL_LINKS = [
   { icon: Github, link: "https://github.com/fattah1211", label: "Profil GitHub" },
   { icon: Linkedin, link: "https://www.linkedin.com/in/fattah-fitriansyah-627779427/", label: "Profil LinkedIn" },
@@ -95,12 +85,22 @@ const SOCIAL_LINKS = [
 ];
 
 const Home = () => {
+  const heroRef = useRef(null)
   const [text, setText] = useState("")
   const [isTyping, setIsTyping] = useState(true)
   const [wordIndex, setWordIndex] = useState(0)
   const [charIndex, setCharIndex] = useState(0)
   const [isLoaded, setIsLoaded] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  })
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 36])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.35])
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, -48])
+  const visualScale = useTransform(scrollYProgress, [0, 1], [1, 0.94])
 
   useEffect(() => {
     AOS.refresh();
@@ -168,12 +168,14 @@ const Home = () => {
         `}</script>
       </Helmet>
 
-      <div className="min-h-screen overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
+      <div ref={heroRef} className="relative min-h-screen overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
         <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
           <div className="container mx-auto min-h-screen">
             <div className="flex flex-col lg:flex-row items-center justify-center min-h-screen pt-24 pb-10 lg:py-0 md:justify-between gap-8 sm:gap-12 lg:gap-20">
               {/* Left Column */}
-              <div className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
+              <motion.div
+                style={{ y: textY, opacity: textOpacity }}
+                className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
                 data-aos="fade-right"
                 data-aos-delay="200">
                 <div className="space-y-4 sm:space-y-6">
@@ -195,30 +197,25 @@ const Home = () => {
                     Menciptakan website yang inovatif, fungsional, dan ramah pengguna untuk solusi digital.
                   </p>
 
-                  {/* Tech Stack */}
-                  <div className="flex flex-wrap gap-3 justify-start" data-aos="fade-up" data-aos-delay="1200">
-                    {TECH_STACK.map((tech, index) => (
-                      <TechStack key={index} tech={tech} />
-                    ))}
-                  </div>
-
                   {/* CTA Buttons */}
-                  <div className="flex flex-row gap-3 w-full justify-start" data-aos="fade-up" data-aos-delay="1400">
+                  <div className="flex flex-row gap-3 w-full justify-start pt-1" data-aos="fade-up" data-aos-delay="1200">
                     <CTAButton href="#Portofolio" text="Proyek" icon={ExternalLink} />
                     <CTAButton href="#Contact" text="Kontak" icon={Mail} />
                   </div>
 
                   {/* Social Links */}
-                  <div className="flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1600">
+                  <div className="flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1400">
                     {SOCIAL_LINKS.map((social, index) => (
                       <SocialLink key={index} {...social} />
                     ))}
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Right Column - Crisp Vector Lottie Animation */}
-              <div className="w-full py-0 md:py-[6%] sm:py-0 lg:w-1/2 h-[280px] sm:h-[400px] lg:h-[560px] xl:h-[640px] relative flex items-center justify-center order-2 lg:order-2 mt-5 sm:mt-0"
+              <motion.div
+                style={{ y: visualY, scale: visualScale }}
+                className="w-full py-0 md:py-[6%] sm:py-0 lg:w-1/2 h-[280px] sm:h-[400px] lg:h-[560px] xl:h-[640px] relative flex items-center justify-center order-2 lg:order-2 mt-5 sm:mt-0"
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
                 data-aos="fade-left"
@@ -246,7 +243,7 @@ const Home = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>

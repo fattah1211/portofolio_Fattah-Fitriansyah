@@ -2,6 +2,8 @@ export const projects = [
   {
     id: 1,
     Title: "Asap Karhutla Sumatra",
+    ShortDescription:
+      "Web geospasial pemantauan hotspot, prediksi arah asap karhutla Sumatra 7 hari ke depan, dan analitik riwayat 2020–2025.",
     Description:
       "Aplikasi web geospasial interaktif untuk pemantauan titik panas (hotspot), prediksi arah dan sebaran asap karhutla 7 hari ke depan di Pulau Sumatra, serta dashboard analitik riwayat 2020–2025.",
     Img: "/project-karhutla.png",

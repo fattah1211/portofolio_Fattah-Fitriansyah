@@ -3,28 +3,29 @@ import { Sparkles } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import TiltCard from "../components/TiltCard"
+import BlurReveal from "../components/BlurReveal"
 
 // Memoized Components
 const Header = memo(() => (
   <div className="text-center lg:mb-8 mb-2 px-[5%]">
-    <div className="inline-block relative group">
-      <h2
-        className="text-4xl md:text-5xl font-bold animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent"
-        data-aos="zoom-in-up"
-        data-aos-duration="600"
+    <BlurReveal>
+      <div className="inline-block relative group">
+        <h2
+          className="text-4xl md:text-5xl font-bold animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent"
+        >
+          Tentang Saya
+        </h2>
+      </div>
+    </BlurReveal>
+    <BlurReveal delay={0.12}>
+      <p
+        className="mt-2 text-gray-400 max-w-2xl mx-auto text-base sm:text-lg flex items-center justify-center gap-2"
       >
-        Tentang Saya
-      </h2>
-    </div>
-    <p
-      className="mt-2 text-gray-400 max-w-2xl mx-auto text-base sm:text-lg flex items-center justify-center gap-2"
-      data-aos="zoom-in-up"
-      data-aos-duration="800"
-    >
-      <Sparkles className="w-5 h-5 text-purple-400 flex-shrink-0" />
-      Mengubah ide menjadi pengalaman digital
-      <Sparkles className="w-5 h-5 text-purple-400 flex-shrink-0" />
-    </p>
+        <Sparkles className="w-5 h-5 text-purple-400 flex-shrink-0" />
+        Mengubah ide menjadi pengalaman digital
+        <Sparkles className="w-5 h-5 text-purple-400 flex-shrink-0" />
+      </p>
+    </BlurReveal>
   </div>
 ));
 
@@ -118,7 +119,7 @@ const AboutPage = () => {
             </h2>
 
             <p
-              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
+              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-center lg:text-left pb-4 sm:pb-0"
               data-aos="fade-right"
               data-aos-duration="1500"
             >

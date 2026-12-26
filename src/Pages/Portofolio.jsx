@@ -15,6 +15,7 @@ import Box from "@mui/material/Box";
 import TechStackIcon from "../components/TechStackIcon";
 import CardProject from "../components/CardProject";
 import Certificate from "../components/Certificate";
+import BlurReveal from "../components/BlurReveal";
 import { Code, Award, Boxes } from "lucide-react";
 
 
@@ -133,16 +134,19 @@ export default function FullWidthTabs() {
 
   return (
     <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] overflow-hidden" id="Portofolio">
-      <div className="text-center pb-10" data-aos="fade-up" data-aos-duration="1000">
-        <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto">
-          <span className="animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent">
-            Portofolio Saya
-          </span>
-        </h2>
-        <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
-          Jelajahi perjalanan saya melalui proyek, sertifikasi, dan teknologi yang saya kuasai.
-          Setiap bagian mencerminkan langkah dalam proses belajar saya secara berkelanjutan.
-        </p>
+      <div className="text-center pb-10">
+        <BlurReveal>
+          <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto">
+            <span className="animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent">
+              Portofolio Saya
+            </span>
+          </h2>
+        </BlurReveal>
+        <BlurReveal delay={0.12}>
+          <p className="text-slate-400 max-w-xl mx-auto text-sm md:text-base mt-2">
+            Kumpulan proyek, sertifikasi, dan teknologi yang saya kuasai.
+          </p>
+        </BlurReveal>
       </div>
 
       <Box sx={{ width: "100%" }}>
@@ -263,7 +267,7 @@ export default function FullWidthTabs() {
                         <CardProject
                           Img={project.Img}
                           Title={project.Title}
-                          Description={project.Description}
+                          Description={project.ShortDescription || project.Description}
                           Link={project.Link}
                           id={project.id}
                           TechStack={project.TechStack}

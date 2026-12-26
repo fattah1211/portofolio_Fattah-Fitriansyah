@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { User, Mail, MessageSquare, Send } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import SpotlightCard from "../components/SpotlightCard";
+import BlurReveal from "../components/BlurReveal";
 import Swal from "sweetalert2";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -123,22 +124,18 @@ const ContactPage = () => {
   return (
     <div className="px-[5%] sm:px-[5%] lg:px-[10%] " >
       <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
-        <h2
-          data-aos="fade-down"
-          data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto"
-        >
-          <span className="animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent">
-            Hubungi Saya
-          </span>
-        </h2>
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1100"
-          className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2"
-        >
-          Punya pertanyaan? Kirimi saya pesan, dan saya akan segera membalasnya.
-        </p>
+        <BlurReveal>
+          <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto">
+            <span className="animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent">
+              Hubungi Saya
+            </span>
+          </h2>
+        </BlurReveal>
+        <BlurReveal delay={0.12}>
+          <p className="text-slate-400 max-w-xl mx-auto text-sm md:text-base mt-2">
+            Ada pertanyaan atau ingin berdiskusi? Kirim pesan di bawah ini.
+          </p>
+        </BlurReveal>
       </div>
 
       <div
@@ -151,14 +148,10 @@ const ContactPage = () => {
             spotlightColor="rgba(99, 102, 241, 0.16)"
           >
             <div className="relative z-10">
-            <div className="mb-8">
-              <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                Hubungi
-              </h2>
-              <p className="text-gray-400 text-sm sm:text-base">
-                Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
-              </p>
-            </div>
+            <h3 className="text-xl font-semibold text-white mb-6 flex items-center gap-2">
+              <span className="inline-block w-8 h-1 bg-indigo-500 rounded-full"></span>
+              Kirim Pesan
+            </h3>
 
             <form
               onSubmit={handleSubmit}

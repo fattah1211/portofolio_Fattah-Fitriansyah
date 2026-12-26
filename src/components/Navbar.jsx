@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -99,32 +100,39 @@ const Navbar = () => {
         
                     {/* Desktop Navigation */}
                     <div className="hidden md:block">
-                        <div className="ml-8 flex items-center space-x-8">
-                            {navItems.map((item) => (
-                                <a
-                                    key={item.label}
-                                    href={item.href}
-                                    onClick={(e) => scrollToSection(e, item.href)}
-                                    className="group relative px-1 py-2 text-sm font-medium"
-                                >
-                                    <span
-                                        className={`relative z-10 transition-colors duration-300 ${
-                                            activeSection === item.href.substring(1)
-                                                ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                                : "text-[#e2d3fd] group-hover:text-white"
-                                        }`}
+                        <div className="ml-8 flex items-center gap-1 px-1.5 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md">
+                            {navItems.map((item) => {
+                                const isActive = activeSection === item.href.substring(1);
+                                return (
+                                    <a
+                                        key={item.label}
+                                        href={item.href}
+                                        onClick={(e) => scrollToSection(e, item.href)}
+                                        className="group relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors"
                                     >
-                                        {item.label}
-                                    </span>
-                                    <span
-                                        className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] transform origin-left transition-transform duration-300 ${
-                                            activeSection === item.href.substring(1)
-                                                ? "scale-x-100"
-                                                : "scale-x-0 group-hover:scale-x-100"
-                                        }`}
-                                    />
-                                </a>
-                            ))}
+                                        {isActive && (
+                                            <motion.span
+                                                layoutId="navbar-active-pill"
+                                                transition={{
+                                                    type: "spring",
+                                                    stiffness: 360,
+                                                    damping: 32,
+                                                }}
+                                                className="absolute inset-0 rounded-full bg-gradient-to-r from-[#6366f1]/25 to-[#a855f7]/25 border border-indigo-400/35 shadow-[0_0_16px_rgba(139,92,246,0.22)]"
+                                            />
+                                        )}
+                                        <span
+                                            className={`relative z-10 transition-colors duration-300 ${
+                                                isActive
+                                                    ? "text-white font-semibold"
+                                                    : "text-[#e2d3fd]/80 group-hover:text-white"
+                                            }`}
+                                        >
+                                            {item.label}
+                                        </span>
+                                    </a>
+                                );
+                            })}
                         </div>
                     </div>
         
