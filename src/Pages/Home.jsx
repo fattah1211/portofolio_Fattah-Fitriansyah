@@ -1,11 +1,10 @@
-import React, { useState, useEffect, useCallback, memo } from "react"
+import React, { useState, useEffect, useCallback, memo, lazy, Suspense } from "react"
 import { Helmet } from "react-helmet-async"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
-import { DotLottieReact, setWasmUrl } from "@lottiefiles/dotlottie-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 
-setWasmUrl("/dotlottie-player.wasm")
+const HeroLottie = lazy(() => import("../components/HeroLottie"))
 
 const StatusBadge = memo(() => (
   <div className="inline-block animate-float lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
@@ -94,18 +93,12 @@ const Home = () => {
   const [charIndex, setCharIndex] = useState(0)
   const [isLoaded, setIsLoaded] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
-  const [lottieError, setLottieError] = useState(false)
 
   useEffect(() => {
     AOS.refresh();
     const handleResize = () => AOS.refresh();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const handleDotLottieRef = useCallback((dotLottie) => {
-    if (!dotLottie) return;
-    dotLottie.addEventListener("loadError", () => setLottieError(true));
   }, []);
 
   useEffect(() => {
@@ -231,21 +224,9 @@ const Home = () => {
                   <div className={`animate-float relative lg:left-8 z-10 w-full max-w-[480px] aspect-square flex items-center justify-center transition-transform duration-500 ${
                     isHovering ? "scale-105 rotate-1" : "scale-100"
                   }`}>
-                    {!lottieError ? (
-                      <DotLottieReact
-                        src="/Coding.json"
-                        loop
-                        autoplay
-                        dotLottieRefCallback={handleDotLottieRef}
-                        className="w-full h-full"
-                      />
-                    ) : (
-                      <img
-                        src="/reactjs.svg"
-                        alt="Animasi Pengembang"
-                        className="w-48 h-48 object-contain opacity-90"
-                      />
-                    )}
+                    <Suspense fallback={null}>
+                      <HeroLottie />
+                    </Suspense>
                   </div>
 
                   <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${
