@@ -94,8 +94,8 @@ const WelcomeScreen = ({ onLoadingComplete }) => {
     <AnimatePresence>
       {isLoading && (
         <motion.div
-          className="fixed inset-0 z-50 bg-[#030014]"
-          initial={{ opacity: 0 }}
+          className="fixed inset-0 z-50 bg-[#030014]/75 backdrop-blur-[2px]"
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit="exit"
           variants={containerVariants}
