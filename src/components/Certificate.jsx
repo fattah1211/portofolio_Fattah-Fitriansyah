@@ -3,6 +3,7 @@ import { Modal, IconButton, Box, Backdrop, Typography } from "@mui/material"
 import CloseIcon from "@mui/icons-material/Close"
 import SchoolIcon from '@mui/icons-material/School'
 import FullscreenIcon from '@mui/icons-material/Fullscreen'
+import TiltCard from "./TiltCard"
 
 const Certificate = ({ ImgSertif, Title, Issuer }) => {
     const [open, setOpen] = useState(false)
@@ -14,6 +15,7 @@ const Certificate = ({ ImgSertif, Title, Issuer }) => {
 
     return (
         <Box component="div" sx={{ width: "100%" }}>
+            <TiltCard maxTilt={6} glareRounded="rounded-[10px]">
             <Box
                 sx={{
                     position: "relative",
@@ -23,9 +25,8 @@ const Certificate = ({ ImgSertif, Title, Issuer }) => {
                     boxShadow: "0 8px 16px rgba(0,0,0,0.2)",
                     transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                     "&:hover": {
-                        transform: "translateY(-5px)",
                         borderColor: "rgba(168, 85, 247, 0.45)",
-                        boxShadow: "0 12px 24px rgba(99, 102, 241, 0.2)",
+                        boxShadow: "0 14px 28px rgba(99, 102, 241, 0.22)",
                         "& .certificate-image": {
                             transform: "scale(1.03)",
                             filter: "contrast(1.06) brightness(0.8) saturate(1.05)",
@@ -162,6 +163,7 @@ const Certificate = ({ ImgSertif, Title, Issuer }) => {
                     )}
                 </Box>
             </Box>
+            </TiltCard>
 
             {!isPdf && (
                 <Modal

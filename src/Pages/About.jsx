@@ -2,13 +2,14 @@ import React, { useEffect, memo } from "react"
 import { Sparkles } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import TiltCard from "../components/TiltCard"
 
 // Memoized Components
 const Header = memo(() => (
   <div className="text-center lg:mb-8 mb-2 px-[5%]">
     <div className="inline-block relative group">
       <h2
-        className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
+        className="text-4xl md:text-5xl font-bold animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent"
         data-aos="zoom-in-up"
         data-aos-duration="600"
       >
@@ -41,7 +42,7 @@ const ProfileImage = memo(() => (
         <div className="absolute inset-0 bg-gradient-to-t from-blue-600 via-cyan-500 to-teal-400 rounded-full blur-2xl animate-float opacity-50" />
       </div>
 
-      <div className="relative">
+      <TiltCard maxTilt={10} glareRounded="rounded-full" className="relative">
         <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-[0_0_40px_rgba(120,119,198,0.3)] transform transition-all duration-700 group-hover:scale-105">
           <div className="absolute inset-0 border-4 border-white/20 rounded-full z-20 transition-all duration-700 group-hover:border-white/40 group-hover:scale-105" />
 
@@ -63,7 +64,7 @@ const ProfileImage = memo(() => (
             <div className="absolute inset-0 rounded-full border-8 border-white/10 scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow" />
           </div>
         </div>
-      </div>
+      </TiltCard>
     </div>
   </div>
 ));

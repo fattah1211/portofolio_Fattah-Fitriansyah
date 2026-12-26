@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
+import { User, Mail, MessageSquare, Send } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
 import SpotlightCard from "../components/SpotlightCard";
 import Swal from "sweetalert2";
@@ -126,18 +126,9 @@ const ContactPage = () => {
         <h2
           data-aos="fade-down"
           data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]"
+          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto"
         >
-          <span
-            style={{
-              color: "#6366f1",
-              backgroundImage:
-                "linear-gradient(45deg, #6366f1 10%, #a855f7 93%)",
-              WebkitBackgroundClip: "text",
-              backgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-            }}
-          >
+          <span className="animate-gradient-text bg-gradient-to-r from-[#6366f1] via-[#c084fc] to-[#38bdf8] bg-clip-text text-transparent">
             Hubungi Saya
           </span>
         </h2>
@@ -160,16 +151,13 @@ const ContactPage = () => {
             spotlightColor="rgba(99, 102, 241, 0.16)"
           >
             <div className="relative z-10">
-            <div className="flex justify-between items-start mb-8">
-              <div>
-                <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
-                  Hubungi
-                </h2>
-                <p className="text-gray-400 text-sm sm:text-base">
-                  Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
-                </p>
-              </div>
-              <Share2 className="w-9 h-9 text-[#6366f1] opacity-50 flex-shrink-0" />
+            <div className="mb-8">
+              <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                Hubungi
+              </h2>
+              <p className="text-gray-400 text-sm sm:text-base">
+                Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
+              </p>
             </div>
 
             <form

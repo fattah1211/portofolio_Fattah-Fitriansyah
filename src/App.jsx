@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import AnimatedBackground from "./components/Background";
+import CursorGlow from "./components/CursorGlow";
 import ScrollProgress from "./components/ScrollProgress";
 import BackToTop from "./components/BackToTop";
 import { AnimatePresence } from "framer-motion";
@@ -92,6 +93,7 @@ function App() {
     <HelmetProvider>
       <div className="pointer-events-none">
         <AnimatedBackground />
+        <CursorGlow />
       </div>
       <BrowserRouter>
         <Routes>

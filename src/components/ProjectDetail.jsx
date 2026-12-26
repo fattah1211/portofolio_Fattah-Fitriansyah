@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { toSlug } from "../utils/slug";
 import { projects as defaultProjects } from "../data/portfolioData";
+import Magnetic from "./Magnetic";
 
 const TECH_ICONS = {
   React: Globe,
@@ -234,15 +235,17 @@ const ProjectDetails = () => {
 
                 <div className="flex flex-wrap gap-3 md:gap-4">
                   {project.Link && (
-                    <a
-                      href={project.Link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-shimmer group relative inline-flex items-center space-x-2 px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-[#6366f1] to-[#a855f7] hover:opacity-95 text-white rounded-xl transition-all duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-purple-500/35 hover:scale-[1.02] text-sm md:text-base font-medium"
-                    >
-                      <ExternalLink className="w-4 h-4 md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
-                      <span>Live Demo</span>
-                    </a>
+                    <Magnetic strength={0.2}>
+                      <a
+                        href={project.Link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-shimmer group relative inline-flex items-center space-x-2 px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-[#6366f1] to-[#a855f7] hover:opacity-95 text-white rounded-xl transition-all duration-300 shadow-lg shadow-indigo-500/25 hover:shadow-purple-500/35 hover:scale-[1.02] text-sm md:text-base font-medium"
+                      >
+                        <ExternalLink className="w-4 h-4 md:w-5 md:h-5 group-hover:rotate-12 transition-transform" />
+                        <span>Live Demo</span>
+                      </a>
+                    </Magnetic>
                   )}
                 </div>
 

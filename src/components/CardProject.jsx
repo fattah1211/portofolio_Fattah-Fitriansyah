@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { ExternalLink, ArrowRight, Sparkles } from "lucide-react";
 import { toSlug } from "../utils/slug";
 import SpotlightCard from "./SpotlightCard";
+import TiltCard from "./TiltCard";
+import BorderBeam from "./BorderBeam";
+import Magnetic from "./Magnetic";
 
 const CardProject = ({
   Img,
@@ -29,11 +32,17 @@ const CardProject = ({
 
   if (featured) {
     return (
-      <div className="group relative w-full max-w-5xl mx-auto">
-        <SpotlightCard
-          className="rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-indigo-950/60 backdrop-blur-xl border border-white/10 hover:border-purple-500/40 shadow-2xl hover:shadow-purple-500/15 transition-all duration-500"
-          spotlightColor="rgba(139, 92, 246, 0.2)"
+      <TiltCard maxTilt={4} glareRounded="rounded-2xl" className="group relative w-full max-w-5xl mx-auto">
+        <BorderBeam
+          rounded="rounded-2xl"
+          duration="7s"
+          className="shadow-2xl hover:shadow-purple-500/20 transition-shadow duration-500"
+          innerClassName="bg-[#09061d]"
         >
+          <SpotlightCard
+            className="rounded-2xl bg-gradient-to-br from-slate-900/95 via-slate-900/85 to-indigo-950/70 backdrop-blur-xl transition-all duration-500"
+            spotlightColor="rgba(139, 92, 246, 0.22)"
+          >
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-purple-500/5 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 p-5 sm:p-7 items-center">
@@ -79,16 +88,18 @@ const CardProject = ({
 
               <div className="pt-3 border-t border-white/10 flex flex-wrap items-center gap-3">
                 {ProjectLink ? (
-                  <a
-                    href={ProjectLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={handleLiveDemo}
-                    className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] hover:opacity-95 text-white text-sm font-medium shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:scale-[1.02] active:scale-95"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  <Magnetic strength={0.2}>
+                    <a
+                      href={ProjectLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={handleLiveDemo}
+                      className="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] hover:opacity-95 text-white text-sm font-medium shadow-lg shadow-indigo-500/25 transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                    >
+                      <span>Live Demo</span>
+                      <ExternalLink className="w-4 h-4" />
+                    </a>
+                  </Magnetic>
                 ) : (
                   <span className="text-gray-500 text-sm">
                     Demo Tidak Tersedia
@@ -96,14 +107,16 @@ const CardProject = ({
                 )}
 
                 {id ? (
-                  <Link
-                    to={`/project/${toSlug(Title)}`}
-                    onClick={handleDetails}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-purple-400/40 text-white/90 text-sm font-medium transition-all duration-300 hover:scale-[1.02] active:scale-95"
-                  >
-                    <span>Lihat Detail</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <Magnetic strength={0.2}>
+                    <Link
+                      to={`/project/${toSlug(Title)}`}
+                      onClick={handleDetails}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-purple-400/40 text-white/90 text-sm font-medium transition-all duration-300 hover:scale-[1.02] active:scale-95"
+                    >
+                      <span>Lihat Detail</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </Magnetic>
                 ) : (
                   <span className="text-gray-500 text-sm">
                     Detail Tidak Tersedia
@@ -112,13 +125,14 @@ const CardProject = ({
               </div>
             </div>
           </div>
-        </SpotlightCard>
-      </div>
+          </SpotlightCard>
+        </BorderBeam>
+      </TiltCard>
     );
   }
 
   return (
-    <div className="group relative w-full h-full">
+    <TiltCard maxTilt={5.5} glareRounded="rounded-2xl" className="group relative w-full h-full">
       <SpotlightCard
         className="h-full flex flex-col rounded-2xl bg-gradient-to-br from-slate-900/90 via-slate-900/80 to-indigo-950/50 backdrop-blur-lg border border-white/10 hover:border-purple-500/40 shadow-2xl hover:shadow-purple-500/15 transition-all duration-300"
         spotlightColor="rgba(139, 92, 246, 0.18)"
@@ -197,7 +211,7 @@ const CardProject = ({
           </div>
         </div>
       </SpotlightCard>
-    </div>
+    </TiltCard>
   );
 };
 
