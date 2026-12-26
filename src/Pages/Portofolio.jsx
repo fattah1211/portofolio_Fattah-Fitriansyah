@@ -1,19 +1,21 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { certificates as defaultCertificates } from "../data/portfolioData";
+import {
+  projects as defaultProjects,
+  certificates as defaultCertificates,
+  techStacks,
+} from "../data/portfolioData";
 
 import PropTypes from "prop-types";
-import SwipeableViews from "react-swipeable-views";
-import { useTheme } from "@mui/material/styles";
+import { AnimatePresence, motion } from "framer-motion";
 import AppBar from "@mui/material/AppBar";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import TechStackIcon from "../components/TechStackIcon";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import CardProject from "../components/CardProject";
 import Certificate from "../components/Certificate";
-import { Award, Boxes } from "lucide-react";
+import { Code, Award, Boxes } from "lucide-react";
 
 
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -44,7 +46,7 @@ const ToggleButton = ({ onClick, isShowingMore }) => (
     "
   >
     <span className="relative z-10 flex items-center gap-2">
-      {isShowingMore ? "See Less" : "See More"}
+      {isShowingMore ? "Lihat Lebih Sedikit" : "Lihat Lebih Banyak"}
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="16"
@@ -100,34 +102,17 @@ function a11yProps(index) {
   };
 }
 
-// techStacks tetap sama
-const techStacks = [
-  { icon: "html.svg", language: "HTML" },
-  { icon: "css.svg", language: "CSS" },
-  { icon: "javascript.svg", language: "JavaScript" },
-  { icon: "tailwind.svg", language: "Tailwind CSS" },
-  { icon: "reactjs.svg", language: "ReactJS" },
-  { icon: "vite.svg", language: "Vite" },
-  { icon: "nodejs.svg", language: "Node JS" },
-  { icon: "bootstrap.svg", language: "Bootstrap" },
-  { icon: "vercel.svg", language: "Vercel" },
-];
-
 export default function FullWidthTabs() {
-  const theme = useTheme();
   const [value, setValue] = useState(0);
+  const [projects, setProjects] = useState(defaultProjects);
   const [certificates, setCertificates] = useState(defaultCertificates);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const [showAllCertificates, setShowAllCertificates] = useState(false);
   const isMobile = window.innerWidth < 768;
   const initialItems = isMobile ? 4 : 6;
 
   useEffect(() => {
-    AOS.init({
-      once: false,
-    });
-  }, []);
-
-  useEffect(() => {
+    setProjects(defaultProjects);
     setCertificates(defaultCertificates);
   }, []);
 
@@ -135,16 +120,19 @@ export default function FullWidthTabs() {
     setValue(newValue);
   };
 
-  const toggleShowMore = useCallback(() => {
-    setShowAllCertificates(prev => !prev);
+  const toggleShowMore = useCallback((type) => {
+    if (type === "projects") {
+      setShowAllProjects((prev) => !prev);
+    } else {
+      setShowAllCertificates((prev) => !prev);
+    }
   }, []);
 
+  const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
   const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
 
-  // Sisa dari komponen (return statement) tidak ada perubahan
   return (
-    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#030014] overflow-hidden" id="Portofolio">
-      {/* Header section - unchanged */}
+    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] overflow-hidden" id="Portofolio">
       <div className="text-center pb-10" data-aos="fade-up" data-aos-duration="1000">
         <h2 className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
           <span style={{
@@ -154,12 +142,12 @@ export default function FullWidthTabs() {
             backgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
           }}>
-            Portfolio Showcase
+            Portofolio Saya
           </span>
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
-          Explore my journey through projects, certifications, and technical expertise. 
-          Each section represents a milestone in my continuous learning path.
+          Jelajahi perjalanan saya melalui proyek, sertifikasi, dan teknologi yang saya kuasai.
+          Setiap bagian mencerminkan langkah dalam proses belajar saya secara berkelanjutan.
         </p>
       </div>
 
@@ -232,64 +220,144 @@ export default function FullWidthTabs() {
               },
             }}
           >
-              <Tab
-              icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Certificates"
+            <Tab
+              icon={<Code className="mb-2 w-5 h-5 transition-all duration-300" />}
+              label="Proyek"
               {...a11yProps(0)}
             />
             <Tab
-              icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label="Tech Stack"
+              icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
+              label="Sertifikat"
               {...a11yProps(1)}
+            />
+            <Tab
+              icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
+              label="Teknologi"
+              {...a11yProps(2)}
             />
           </Tabs>
         </AppBar>
 
-        <SwipeableViews
-          axis={theme.direction === "rtl" ? "x-reverse" : "x"}
-          index={value}
-          onChangeIndex={setValue}
-        >
-          <TabPanel value={value} index={0} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4">
-                {displayedCertificates.map((certificate, index) => (
+        <AnimatePresence mode="wait">
+          {value === 0 && (
+            <motion.div
+              key="tab-projects"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <TabPanel value={value} index={0}>
+                <div className="container mx-auto flex justify-center items-center py-2">
                   <div
-                    key={certificate.id || index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
+                    className={
+                      displayedProjects.length === 1
+                        ? "w-full flex justify-center"
+                        : displayedProjects.length === 2
+                          ? "grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mx-auto"
+                          : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 w-full"
+                    }
                   >
-                    <Certificate ImgSertif={certificate.Img} />
+                    {displayedProjects.map((project, index) => (
+                      <motion.div
+                        key={project.id || index}
+                        className={displayedProjects.length === 1 ? "w-full" : "h-full"}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.35, delay: index * 0.06 }}
+                      >
+                        <CardProject
+                          Img={project.Img}
+                          Title={project.Title}
+                          Description={project.Description}
+                          Link={project.Link}
+                          id={project.id}
+                          TechStack={project.TechStack}
+                          featured={displayedProjects.length === 1}
+                        />
+                      </motion.div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-            {certificates.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
-                <ToggleButton
-                  onClick={() => toggleShowMore('certificates')}
-                  isShowingMore={showAllCertificates}
-                />
-              </div>
-            )}
-          </TabPanel>
+                </div>
+                {projects.length > initialItems && (
+                  <div className="mt-6 w-full flex justify-start">
+                    <ToggleButton
+                      onClick={() => toggleShowMore("projects")}
+                      isShowingMore={showAllProjects}
+                    />
+                  </div>
+                )}
+              </TabPanel>
+            </motion.div>
+          )}
 
-          <TabPanel value={value} index={1} dir={theme.direction}>
-            <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
-                {techStacks.map((stack, index) => (
-                  <div
-                    key={index}
-                    data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
-                    data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
-                  >
-                    <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
+          {value === 1 && (
+            <motion.div
+              key="tab-certificates"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <TabPanel value={value} index={1}>
+                <div className="container mx-auto flex justify-center items-center py-2">
+                  <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4 w-full">
+                    {displayedCertificates.map((certificate, index) => (
+                      <motion.div
+                        key={certificate.id || index}
+                        initial={{ opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: (index % 6) * 0.05 }}
+                      >
+                        <Certificate
+                          ImgSertif={certificate.Img}
+                          Title={certificate.Title}
+                          Issuer={certificate.Issuer}
+                        />
+                      </motion.div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </div>
-          </TabPanel>
-        </SwipeableViews>
+                </div>
+                {certificates.length > initialItems && (
+                  <div className="mt-6 w-full flex justify-start">
+                    <ToggleButton
+                      onClick={() => toggleShowMore("certificates")}
+                      isShowingMore={showAllCertificates}
+                    />
+                  </div>
+                )}
+              </TabPanel>
+            </motion.div>
+          )}
+
+          {value === 2 && (
+            <motion.div
+              key="tab-techstack"
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
+              <TabPanel value={value} index={2}>
+                <div className="container mx-auto flex justify-center items-center py-2 pb-[5%]">
+                  <div className="flex flex-wrap justify-center gap-4 sm:gap-6 max-w-5xl mx-auto w-full">
+                    {techStacks.map((stack, index) => (
+                      <motion.div
+                        key={index}
+                        className="w-[calc(50%-0.5rem)] sm:w-[155px] md:w-[165px]"
+                        initial={{ opacity: 0, y: 14 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.04 }}
+                      >
+                        <TechStackIcon TechStackIcon={stack.icon} Language={stack.language} />
+                      </motion.div>
+                    ))}
+                  </div>
+                </div>
+              </TabPanel>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Box>
     </div>
   );

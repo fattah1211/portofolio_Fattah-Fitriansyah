@@ -1,11 +1,15 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, lazy, Suspense } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
+import AOS from "aos";
+import "aos/dist/aos.css";
 import "./index.css";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
 import About from "./Pages/About";
 import AnimatedBackground from "./components/Background";
+import ScrollProgress from "./components/ScrollProgress";
+import BackToTop from "./components/BackToTop";
 import { AnimatePresence } from "framer-motion";
 import Footer from "./components/Footer";
 
@@ -28,8 +32,9 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
 
       {!showWelcome && (
         <>
+          <ScrollProgress />
           <Navbar />
-      
+
           <Home />
           <About />
           <Suspense fallback={<div className="h-20" />}>
@@ -37,6 +42,7 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
             <ContactPage />
           </Suspense>
           <Footer />
+          <BackToTop />
         </>
       )}
     </>
@@ -45,22 +51,48 @@ const LandingPage = ({ showWelcome, setShowWelcome }) => {
 
 const ProjectPageLayout = () => (
   <>
+    <ScrollProgress />
     <Suspense fallback={<div className="min-h-screen" />}>
       <ProjectDetails />
     </Suspense>
     <Footer />
+    <BackToTop />
   </>
 );
 
 function App() {
-  const [showWelcome, setShowWelcome] = useState(true);
+  const [showWelcome, setShowWelcome] = useState(() => {
+    try {
+      return !sessionStorage.getItem("welcomeShown");
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    AOS.init({
+      once: true,
+      duration: 800,
+      easing: "ease-out-cubic",
+      offset: 40,
+    });
+  }, []);
+
+  const handleWelcomeComplete = () => {
+    try {
+      sessionStorage.setItem("welcomeShown", "true");
+    } catch {
+      // ignore storage errors
+    }
+    setShowWelcome(false);
+  };
 
   return (
-    
+
     <HelmetProvider>
       <div className="pointer-events-none">
-  <AnimatedBackground />
-</div>
+        <AnimatedBackground />
+      </div>
       <BrowserRouter>
         <Routes>
           {/* PUBLIC */}
@@ -69,7 +101,7 @@ function App() {
             element={
               <LandingPage
                 showWelcome={showWelcome}
-                setShowWelcome={setShowWelcome}
+                setShowWelcome={handleWelcomeComplete}
               />
             }
           />

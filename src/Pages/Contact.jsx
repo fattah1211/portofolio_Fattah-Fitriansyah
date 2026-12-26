@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
-import { Link } from "react-router-dom";
 import SocialLinks from "../components/SocialLinks";
+import SpotlightCard from "../components/SpotlightCard";
 import Swal from "sweetalert2";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -16,9 +16,7 @@ const ContactPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    AOS.init({
-      once: false,
-    });
+    AOS.refresh();
   }, []);
 
   const handleChange = (e) => {
@@ -35,57 +33,49 @@ const ContactPage = () => {
 
     Swal.fire({
       title: 'Mengirim Pesan...',
-      html: 'Harap tunggu selagi kami mengirim pesan Anda',
+      html: 'Harap tunggu selagi pesan Anda dikirim',
       allowOutsideClick: false,
+      background: '#0b0724',
+      color: '#ffffff',
       didOpen: () => {
         Swal.showLoading();
       }
     });
 
     try {
-      // Ganti dengan email Anda di FormSubmit
-      const formSubmitUrl = 'https://formsubmit.co/ekizulfarrachman@gmail.com';
-      
-      // Siapkan data form untuk FormSubmit
-      const submitData = new FormData();
-      submitData.append('name', formData.name);
-      submitData.append('email', formData.email);
-      submitData.append('message', formData.message);
-      submitData.append('_subject', 'Pesan Baru dari Website Portfolio');
-      submitData.append('_captcha', 'false'); // Nonaktifkan captcha
-      submitData.append('_template', 'table'); // Format email sebagai tabel
+      const formSubmitUrl = 'https://formsubmit.co/ajax/fattahfitriansyah56@gmail.com';
 
-      await axios.post(formSubmitUrl, submitData, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
+      const response = await axios.post(
+        formSubmitUrl,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          _subject: 'Pesan Baru dari Website Portofolio',
+          _captcha: 'false',
+          _template: 'table',
         },
-      });
+        {
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+        }
+      );
 
-     
-      Swal.fire({
-        title: 'Berhasil!',
-        text: 'Pesan Anda telah berhasil terkirim!',
-        icon: 'success',
-        confirmButtonColor: '#6366f1',
-        timer: 2000,
-        timerProgressBar: true
-      });
+      const isSuccess =
+        response.data?.success === 'true' || response.data?.success === true;
 
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-
-    } catch (error) {
-      if (error.request && error.request.status === 0) {
+      if (isSuccess) {
         Swal.fire({
           title: 'Berhasil!',
           text: 'Pesan Anda telah berhasil terkirim!',
           icon: 'success',
           confirmButtonColor: '#6366f1',
-          timer: 2000,
-          timerProgressBar: true
+          background: '#0b0724',
+          color: '#ffffff',
+          timer: 2500,
+          timerProgressBar: true,
         });
 
         setFormData({
@@ -94,13 +84,37 @@ const ContactPage = () => {
           message: "",
         });
       } else {
+        const msg = response.data?.message || '';
+        const needsActivation = /activat/i.test(msg);
+
         Swal.fire({
-          title: 'Gagal!',
-          text: 'Terjadi kesalahan. Silakan coba lagi nanti.',
-          icon: 'error',
-          confirmButtonColor: '#6366f1'
+          title: needsActivation ? 'Perlu Aktivasi Email' : 'Gagal!',
+          text: needsActivation
+            ? 'FormSubmit telah mengirim email aktivasi ke inbox pemilik website. Silakan klik tautan aktivasi terlebih dahulu lalu coba lagi.'
+            : msg || 'Pesan belum berhasil terkirim. Silakan coba lagi nanti.',
+          icon: needsActivation ? 'info' : 'error',
+          confirmButtonColor: '#6366f1',
+          background: '#0b0724',
+          color: '#ffffff',
         });
       }
+    } catch (error) {
+      const serverMsg = error.response?.data?.message || '';
+      const needsActivation = /activat/i.test(serverMsg);
+      const isLocalhostBlock = /web server|localhost/i.test(serverMsg);
+
+      Swal.fire({
+        title: needsActivation ? 'Perlu Aktivasi Email' : 'Gagal!',
+        text: needsActivation
+          ? 'Silakan cek inbox Gmail untuk mengaktifkan FormSubmit, lalu kirim ulang pesan.'
+          : isLocalhostBlock
+          ? 'FormSubmit hanya bisa diaktifkan dari domain website live (Vercel), bukan dari localhost.'
+          : 'Terjadi kesalahan saat mengirim pesan. Silakan coba lagi nanti.',
+        icon: needsActivation ? 'info' : 'error',
+        confirmButtonColor: '#6366f1',
+        background: '#0b0724',
+        color: '#ffffff',
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -137,29 +151,30 @@ const ContactPage = () => {
       </div>
 
       <div
-        className="h-auto py-10 flex items-center justify-center 2xl:pr-[3.1%] lg:pr-[3.8%]  md:px-0"
+        className="h-auto py-10 flex items-center justify-center"
         id="Contact"
       >
-        <div className="container px-[1%] grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-[45%_55%] 2xl:grid-cols-[35%_65%] gap-12" >
-          <div
-        
-            className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/10"
+        <div className="container max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <SpotlightCard
+            className="lg:col-span-7 bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 hover:border-purple-500/30 shadow-2xl p-6 py-8 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/15"
+            spotlightColor="rgba(99, 102, 241, 0.16)"
           >
+            <div className="relative z-10">
             <div className="flex justify-between items-start mb-8">
               <div>
-                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
                   Hubungi
                 </h2>
-                <p className="text-gray-400">
+                <p className="text-gray-400 text-sm sm:text-base">
                   Ada yang ingin didiskusikan? Kirim saya pesan dan mari kita bicara.
                 </p>
               </div>
-              <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
+              <Share2 className="w-9 h-9 text-[#6366f1] opacity-50 flex-shrink-0" />
             </div>
 
-            <form 
+            <form
               onSubmit={handleSubmit}
-              className="space-y-6"
+              className="space-y-5"
             >
               <div
                 data-aos="fade-up"
@@ -216,16 +231,17 @@ const ContactPage = () => {
                 data-aos-delay="400"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="btn-shimmer w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/25 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 <Send className="w-5 h-5" />
                 {isSubmitting ? 'Mengirim...' : 'Kirim Pesan'}
               </button>
             </form>
-
-            <div className="mt-10 pt-6 border-t border-white/10 flex justify-center space-x-6">
-              <SocialLinks />
             </div>
+          </SpotlightCard>
+
+          <div className="lg:col-span-5 w-full">
+            <SocialLinks />
           </div>
         </div>
       </div>

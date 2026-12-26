@@ -1,8 +1,11 @@
 import React, { useState, useEffect, useCallback, memo } from "react"
 import { Helmet } from "react-helmet-async"
 import { Github, Linkedin, Mail, ExternalLink, Instagram, Sparkles } from "lucide-react"
+import { DotLottieReact, setWasmUrl } from "@lottiefiles/dotlottie-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+
+setWasmUrl("/dotlottie-player.wasm")
 
 const StatusBadge = memo(() => (
   <div className="inline-block animate-float lg:mx-0" data-aos="zoom-in" data-aos-delay="400">
@@ -11,7 +14,7 @@ const StatusBadge = memo(() => (
       <div className="relative px-3 sm:px-4 py-2 rounded-full bg-black/40 backdrop-blur-xl border border-white/10">
         <span className="bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-transparent bg-clip-text sm:text-sm text-[0.7rem] font-medium flex items-center">
           <Sparkles className="sm:w-4 sm:h-4 w-3 h-3 mr-2 text-blue-400" />
-          Ready to Innovate
+          Siap Berinovasi
         </span>
       </div>
     </div>
@@ -39,7 +42,7 @@ const MainTitle = memo(() => (
 ));
 
 const TechStack = memo(({ tech }) => (
-  <div className="px-4 py-2 hidden sm:block rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-sm text-gray-300 hover:bg-white/10 transition-colors">
+  <div className="px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/5 backdrop-blur-sm border border-white/10 text-xs sm:text-sm text-gray-300 hover:bg-white/10 transition-colors">
     {tech}
   </div>
 ));
@@ -48,13 +51,13 @@ const CTAButton = memo(({ href, text, icon: Icon }) => (
   <a href={href}>
     <button className="group relative w-[160px]">
       <div className="absolute -inset-0.5 bg-gradient-to-r from-[#4f52c9] to-[#8644c5] rounded-xl opacity-50 blur-md group-hover:opacity-90 transition-all duration-700"></div>
-      <div className="relative h-11 bg-[#030014] backdrop-blur-xl rounded-lg border border-white/10 leading-none overflow-hidden">
+      <div className="btn-shimmer relative h-11 bg-[#030014] backdrop-blur-xl rounded-lg border border-white/10 leading-none overflow-hidden">
         <div className="absolute inset-0 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 bg-gradient-to-r from-[#4f52c9]/20 to-[#8644c5]/20"></div>
         <span className="absolute inset-0 flex items-center justify-center gap-2 text-sm group-hover:gap-3 transition-all duration-300">
           <span className="bg-gradient-to-r from-gray-200 to-white bg-clip-text text-transparent font-medium z-10">
             {text}
           </span>
-          <Icon className={`w-4 h-4 text-gray-200 ${text === 'Contact' ? 'group-hover:translate-x-1' : 'group-hover:rotate-45'} transform transition-all duration-300 z-10`} />
+          <Icon className={`w-4 h-4 text-gray-200 ${text === 'Kontak' ? 'group-hover:translate-x-1' : 'group-hover:rotate-45'} transform transition-all duration-300 z-10`} />
         </span>
       </div>
     </button>
@@ -76,12 +79,12 @@ const SocialLink = memo(({ icon: Icon, link, label }) => (
 const TYPING_SPEED = 100;
 const ERASING_SPEED = 50;
 const PAUSE_DURATION = 2000;
-const WORDS = ["Informatic Engineering", "Tech Enthusiast"];
+const WORDS = ["Teknik Informatika", "Penggemar Teknologi"];
 const TECH_STACK = ["React", "Javascript", "Node.js", "Tailwind"];
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/fattah1211", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/fattah-fitriansyah-627779427/", label: "LinkedIn Profile" },
-  { icon: Instagram, link: "https://www.instagram.com/anake_mak_parr?igsh=MXZzcGp0cHV4b3Q2aQ==", label: "Instagram Profile" }
+  { icon: Github, link: "https://github.com/fattah1211", label: "Profil GitHub" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/fattah-fitriansyah-627779427/", label: "Profil LinkedIn" },
+  { icon: Instagram, link: "https://www.instagram.com/anake_mak_parr?igsh=MXZzcGp0cHV4b3Q2aQ==", label: "Profil Instagram" }
 ];
 
 const Home = () => {
@@ -91,18 +94,18 @@ const Home = () => {
   const [charIndex, setCharIndex] = useState(0)
   const [isLoaded, setIsLoaded] = useState(false)
   const [isHovering, setIsHovering] = useState(false)
+  const [lottieError, setLottieError] = useState(false)
 
   useEffect(() => {
-    const initAOS = () => {
-      AOS.init({
-        once: true,
-        offset: 10,
-      });
-    };
+    AOS.refresh();
+    const handleResize = () => AOS.refresh();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
-    initAOS();
-    window.addEventListener('resize', initAOS);
-    return () => window.removeEventListener('resize', initAOS);
+  const handleDotLottieRef = useCallback((dotLottie) => {
+    if (!dotLottie) return;
+    dotLottie.addEventListener("loadError", () => setLottieError(true));
   }, []);
 
   useEffect(() => {
@@ -142,11 +145,11 @@ const Home = () => {
       <Helmet>
         <title>Fattah Fitriansyah — Frontend Web Developer</title>
         <meta name="description" content="Website resmi Fattah Fitriansyah, Front-End Web Developer. Saya berfokus pada penciptaan pengalaman digital yang menarik dan selalu berupaya memberikan solusi terbaik dalam setiap proyek yang saya kerjakan." />
-     <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://fattahfitriansyah.com" />
+        <meta name="robots" content="index, follow" />
+        <link rel="canonical" href="https://portofolio-fattah-fitriansyah.vercel.app/" />
         <meta property="og:title" content="Fattah Fitriansyah — Frontend Web Developer" />
-     <meta property="og:description" content="Website resmi dan portofolio Fattah Fitriansyah, Front-End Web Developer." />
-        <meta property="og:url" content="https://fattahfitriansyah.com" />
+        <meta property="og:description" content="Website resmi dan portofolio Fattah Fitriansyah, Front-End Web Developer." />
+        <meta property="og:url" content="https://portofolio-fattah-fitriansyah.vercel.app/" />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">{`
           {
@@ -154,7 +157,7 @@ const Home = () => {
             "@type": "Person",
             "name": "Fattah Fitriansyah",
             "jobTitle": "Frontend Developer",
-            "url": "https://fattahfitriansyah.com",
+            "url": "https://portofolio-fattah-fitriansyah.vercel.app/",
             "sameAs": [
               "https://github.com/fattah1211",
               "https://www.linkedin.com/in/fattah-fitriansyah-627779427/",
@@ -164,10 +167,10 @@ const Home = () => {
         `}</script>
       </Helmet>
 
-      <div className="min-h-screen bg-[#030014] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
+      <div className="min-h-screen overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%]" id="Home">
         <div className={`relative z-10 transition-all duration-1000 ${isLoaded ? "opacity-100" : "opacity-0"}`}>
           <div className="container mx-auto min-h-screen">
-            <div className="flex flex-col lg:flex-row items-center justify-center h-screen md:justify-between gap-0 sm:gap-12 lg:gap-20">
+            <div className="flex flex-col lg:flex-row items-center justify-center min-h-screen pt-24 pb-10 lg:py-0 md:justify-between gap-8 sm:gap-12 lg:gap-20">
               {/* Left Column */}
               <div className="w-full lg:w-1/2 space-y-6 sm:space-y-8 text-left lg:text-left order-1 lg:order-1 lg:mt-0"
                 data-aos="fade-right"
@@ -188,7 +191,7 @@ const Home = () => {
                   <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed font-light"
                     data-aos="fade-up"
                     data-aos-delay="1000">
-                    Menciptakan Website Yang Inovatif, Fungsional, dan User-Friendly untuk Solusi Digital.
+                    Menciptakan website yang inovatif, fungsional, dan ramah pengguna untuk solusi digital.
                   </p>
 
                   {/* Tech Stack */}
@@ -200,12 +203,12 @@ const Home = () => {
 
                   {/* CTA Buttons */}
                   <div className="flex flex-row gap-3 w-full justify-start" data-aos="fade-up" data-aos-delay="1400">
-                    <CTAButton href="#Portofolio" text="Certificates" icon={ExternalLink} />
-                    <CTAButton href="#Contact" text="Contact" icon={Mail} />
+                    <CTAButton href="#Portofolio" text="Proyek" icon={ExternalLink} />
+                    <CTAButton href="#Contact" text="Kontak" icon={Mail} />
                   </div>
 
                   {/* Social Links */}
-                  <div className="hidden sm:flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1600">
+                  <div className="flex gap-4 justify-start" data-aos="fade-up" data-aos-delay="1600">
                     {SOCIAL_LINKS.map((social, index) => (
                       <SocialLink key={index} {...social} />
                     ))}
@@ -213,30 +216,36 @@ const Home = () => {
                 </div>
               </div>
 
-              {/* Right Column - WebM Video */}
-              <div className="w-full py-0 md:py-[10%] sm:py-0 lg:w-1/2 h-[260px] sm:h-[400px] lg:h-[600px] xl:h-[750px] relative flex items-center justify-center order-2 lg:order-2  mt-5 sm:mt-0"
+              {/* Right Column - Crisp Vector Lottie Animation */}
+              <div className="w-full py-0 md:py-[6%] sm:py-0 lg:w-1/2 h-[280px] sm:h-[400px] lg:h-[560px] xl:h-[640px] relative flex items-center justify-center order-2 lg:order-2 mt-5 sm:mt-0"
                 onMouseEnter={() => setIsHovering(true)}
                 onMouseLeave={() => setIsHovering(false)}
                 data-aos="fade-left"
                 data-aos-delay="600">
-                <div className="relative w-full opacity-90">
-                  <div className={`absolute inset-0 bg-gradient-to-r from-[#6366f1]/10 to-[#a855f7]/10 rounded-3xl blur-3xl transition-all duration-700 ease-in-out ${
-                    isHovering ? "opacity-50 scale-105" : "opacity-20 scale-100"
+                <div className="relative w-full h-full flex items-center justify-center opacity-95">
+                  <div className={`absolute inset-0 bg-gradient-to-r from-[#6366f1]/15 to-[#a855f7]/15 rounded-3xl blur-3xl transition-all duration-700 ease-in-out ${
+                    isHovering ? "opacity-60 scale-105" : "opacity-25 scale-100"
                   }`}>
                   </div>
 
-                  <div className={`relative lg:left-12 z-10 w-full opacity-90 transform transition-transform duration-500 ${
-                    isHovering ? "scale-105" : "scale-100"
+                  <div className={`animate-float relative lg:left-8 z-10 w-full max-w-[480px] aspect-square flex items-center justify-center transition-transform duration-500 ${
+                    isHovering ? "scale-105 rotate-1" : "scale-100"
                   }`}>
-                    <img
-                      src="Animation1.gif"
-                      alt="Developer Animation"
-                      className={`w-full h-full object-contain transition-all duration-500 ${
-                        isHovering 
-                          ? "scale-[95%] sm:scale-[90%] md:scale-[90%] lg:scale-[90%] rotate-2" 
-                          : "scale-[90%] sm:scale-[80%] md:scale-[80%] lg:scale-[80%]"
-                      }`}
-                    />
+                    {!lottieError ? (
+                      <DotLottieReact
+                        src="/Coding.json"
+                        loop
+                        autoplay
+                        dotLottieRefCallback={handleDotLottieRef}
+                        className="w-full h-full"
+                      />
+                    ) : (
+                      <img
+                        src="/reactjs.svg"
+                        alt="Animasi Pengembang"
+                        className="w-48 h-48 object-contain opacity-90"
+                      />
+                    )}
                   </div>
 
                   <div className={`absolute inset-0 pointer-events-none transition-all duration-700 ${

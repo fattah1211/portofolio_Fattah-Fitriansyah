@@ -1,9 +1,10 @@
-﻿import React, { useState } from "react"
+import React, { useState } from "react"
 import { Modal, IconButton, Box, Backdrop, Typography } from "@mui/material"
 import CloseIcon from "@mui/icons-material/Close"
 import SchoolIcon from '@mui/icons-material/School'
+import FullscreenIcon from '@mui/icons-material/Fullscreen'
 
-const Certificate = ({ ImgSertif }) => {
+const Certificate = ({ ImgSertif, Title, Issuer }) => {
     const [open, setOpen] = useState(false)
     const assetUrl = ImgSertif || ""
     const isPdf = assetUrl.toLowerCase().endsWith(".pdf")
@@ -17,30 +18,27 @@ const Certificate = ({ ImgSertif }) => {
                 sx={{
                     position: "relative",
                     overflow: "hidden",
-                    borderRadius: 2,
-                    boxShadow: "0 8px 16px rgba(0,0,0,0.1)",
+                    borderRadius: 2.5,
+                    border: "1px solid rgba(255, 255, 255, 0.1)",
+                    boxShadow: "0 8px 16px rgba(0,0,0,0.2)",
                     transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
                     "&:hover": {
                         transform: "translateY(-5px)",
-                        boxShadow: "0 12px 24px rgba(0,0,0,0.2)",
+                        borderColor: "rgba(168, 85, 247, 0.45)",
+                        boxShadow: "0 12px 24px rgba(99, 102, 241, 0.2)",
                         "& .certificate-image": {
-                            filter: "contrast(1.05) brightness(1) saturate(1.1)",
+                            transform: "scale(1.03)",
+                            filter: "contrast(1.06) brightness(0.8) saturate(1.05)",
+                        },
+                        "& .certificate-overlay": {
+                            opacity: 1,
                         },
                     },
                 }}>
                 <Box
                     sx={{
                         position: "relative",
-                        "&::before": {
-                            content: '""',
-                            position: "absolute",
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            backgroundColor: "rgba(0, 0, 0, 0.05)",
-                            zIndex: 1,
-                        },
+                        overflow: "hidden",
                     }}>
                     {isPdf ? (
                         <Box
@@ -68,7 +66,7 @@ const Certificate = ({ ImgSertif }) => {
                             <Box sx={{ textAlign: "center", zIndex: 2 }}>
                                 <SchoolIcon sx={{ fontSize: 56, mb: 1, color: "#f59e0b" }} />
                                 <Typography variant="h6" sx={{ fontWeight: 700, color: "white", mb: 1 }}>
-                                    Sertifikat PDF
+                                    {Title || "Sertifikat PDF"}
                                 </Typography>
                                 <Typography variant="body2" sx={{ color: "#cbd5e1" }}>
                                     Klik untuk membuka di tab baru
@@ -76,21 +74,91 @@ const Certificate = ({ ImgSertif }) => {
                             </Box>
                         </Box>
                     ) : (
-                        <img
-                            className="certificate-image"
-                            src={assetUrl}
-                            alt="Certificate"
-                            style={{
-                                width: "100%",
-                                height: "auto",
-                                display: "block",
-                                objectFit: "cover",
-                                filter: "contrast(1.10) brightness(0.9) saturate(1.1)",
-                                transition: "filter 0.3s ease",
-                                aspectRatio: "16/11.5",
-                            }}
+                        <Box
                             onClick={handleOpen}
-                        />
+                            sx={{
+                                position: "relative",
+                                cursor: "pointer",
+                            }}
+                        >
+                            <img
+                                className="certificate-image"
+                                src={assetUrl}
+                                alt={Title || "Sertifikat"}
+                                style={{
+                                    width: "100%",
+                                    height: "auto",
+                                    display: "block",
+                                    objectFit: "cover",
+                                    filter: "contrast(1.06) brightness(0.95) saturate(1.05)",
+                                    transition: "transform 0.4s ease, filter 0.3s ease",
+                                    aspectRatio: "16/11.5",
+                                }}
+                            />
+                            <Box
+                                className="certificate-overlay"
+                                sx={{
+                                    position: "absolute",
+                                    inset: 0,
+                                    opacity: 0,
+                                    transition: "opacity 0.3s ease",
+                                    background:
+                                        "linear-gradient(to top, rgba(3, 0, 20, 0.92) 0%, rgba(3, 0, 20, 0.35) 55%, rgba(3, 0, 20, 0.15) 100%)",
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    justifyContent: "space-between",
+                                    p: 2,
+                                    pointerEvents: "none",
+                                }}
+                            >
+                                <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+                                    <Box
+                                        sx={{
+                                            display: "inline-flex",
+                                            alignItems: "center",
+                                            gap: 0.5,
+                                            px: 1.25,
+                                            py: 0.5,
+                                            borderRadius: 999,
+                                            bgcolor: "rgba(99, 102, 241, 0.85)",
+                                            color: "#fff",
+                                            fontSize: "0.75rem",
+                                            fontWeight: 600,
+                                        }}
+                                    >
+                                        <FullscreenIcon sx={{ fontSize: 16 }} />
+                                        Lihat
+                                    </Box>
+                                </Box>
+                                {(Title || Issuer) && (
+                                    <Box>
+                                        {Title && (
+                                            <Typography
+                                                sx={{
+                                                    color: "#ffffff",
+                                                    fontWeight: 700,
+                                                    fontSize: "0.9rem",
+                                                    lineHeight: 1.3,
+                                                }}
+                                            >
+                                                {Title}
+                                            </Typography>
+                                        )}
+                                        {Issuer && (
+                                            <Typography
+                                                sx={{
+                                                    color: "#cbd5e1",
+                                                    fontSize: "0.75rem",
+                                                    mt: 0.25,
+                                                }}
+                                            >
+                                                {Issuer}
+                                            </Typography>
+                                        )}
+                                    </Box>
+                                )}
+                            </Box>
+                        </Box>
                     )}
                 </Box>
             </Box>
@@ -114,7 +182,7 @@ const Certificate = ({ ImgSertif }) => {
                         alignItems: "center",
                         justifyContent: "center",
                         margin: 0,
-                        padding: 0,
+                        padding: 2,
                         "& .MuiBackdrop-root": {
                             backgroundColor: "rgba(0,0,0,0.9)",
                         },
@@ -124,7 +192,7 @@ const Certificate = ({ ImgSertif }) => {
                             position: "relative",
                             width: "auto",
                             maxWidth: "90vw",
-                            maxHeight: "90vh",
+                            maxHeight: "92vh",
                             m: 0,
                             p: 0,
                             outline: "none",
@@ -132,16 +200,17 @@ const Certificate = ({ ImgSertif }) => {
                         }}>
                         <IconButton
                             onClick={handleClose}
+                            aria-label="Tutup tampilan sertifikat"
                             sx={{
                                 position: "absolute",
-                                right: 16,
-                                top: 16,
+                                right: 12,
+                                top: 12,
                                 color: "white",
-                                bgcolor: "rgba(0,0,0,0.6)",
-                                zIndex: 1,
+                                bgcolor: "rgba(0,0,0,0.65)",
+                                zIndex: 2,
                                 padding: 1,
                                 "&:hover": {
-                                    bgcolor: "rgba(0,0,0,0.8)",
+                                    bgcolor: "rgba(0,0,0,0.85)",
                                     transform: "scale(1.1)",
                                 },
                             }}
@@ -150,15 +219,30 @@ const Certificate = ({ ImgSertif }) => {
                         </IconButton>
                         <img
                             src={assetUrl}
-                            alt="Certificate Full View"
+                            alt={Title || "Tampilan Penuh Sertifikat"}
                             style={{
                                 display: "block",
                                 maxWidth: "100%",
-                                maxHeight: "90vh",
+                                maxHeight: "82vh",
                                 margin: "0 auto",
                                 objectFit: "contain",
+                                borderRadius: "12px",
                             }}
                         />
+                        {(Title || Issuer) && (
+                            <Box sx={{ textAlign: "center", mt: 1.5 }}>
+                                {Title && (
+                                    <Typography sx={{ color: "#ffffff", fontWeight: 600, fontSize: "1rem" }}>
+                                        {Title}
+                                    </Typography>
+                                )}
+                                {Issuer && (
+                                    <Typography sx={{ color: "#94a3b8", fontSize: "0.85rem" }}>
+                                        {Issuer}
+                                    </Typography>
+                                )}
+                            </Box>
+                        )}
                     </Box>
                 </Modal>
             )}

@@ -7,9 +7,10 @@ const Navbar = () => {
     const [activeSection, setActiveSection] = useState("Home");
     
     const navItems = [
-        { href: "#Home", label: "Home" },
-        { href: "#About", label: "About" },
-        { href: "#Contact", label: "Contact" },
+        { href: "#Home", label: "Beranda" },
+        { href: "#About", label: "Tentang" },
+        { href: "#Portofolio", label: "Portofolio" },
+        { href: "#Contact", label: "Kontak" },
     ];
 
     useEffect(() => {
@@ -20,17 +21,26 @@ const Navbar = () => {
                 if (section) {
                     return {
                         id: item.href.replace("#", ""),
-                        offset: section.offsetTop - 550,
+                        top: section.offsetTop,
                         height: section.offsetHeight
                     };
                 }
                 return null;
             }).filter(Boolean);
 
-            const currentPosition = window.scrollY;
-            const active = sections.find(section => 
-                currentPosition >= section.offset && 
-                currentPosition < section.offset + section.height
+            const isNearBottom =
+                window.innerHeight + window.scrollY >=
+                document.documentElement.scrollHeight - 80;
+
+            if (isNearBottom && sections.length > 0) {
+                setActiveSection(sections[sections.length - 1].id);
+                return;
+            }
+
+            const currentPosition = window.scrollY + 200;
+            const active = sections.find(section =>
+                currentPosition >= section.top &&
+                currentPosition < section.top + section.height
             );
 
             if (active) {
@@ -38,7 +48,7 @@ const Navbar = () => {
             }
         };
 
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
